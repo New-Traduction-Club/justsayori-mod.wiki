@@ -4,7 +4,7 @@
 
 You'll first need to download a copy of DDLC from the [official site](https://ddlc.moe).
 
-Next, download a copy of the mod from the [releases page](#)
+Next, download a copy of the mod from the [releases page](https://github.com/Just3090/justsayori-mod/releases)
 
 Extract both folders.
 
