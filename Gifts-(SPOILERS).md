@@ -4,8 +4,9 @@ There are currently no "clothing" gifting options available.
 But gifts do exist.
 
 The available gifts are:
-* Otter plush
-* Cookies
+* Otter plush (`otter.gift`)
+* Cookies (`cookies.gift`)
+* Chibi (`chibi.gift`)
 
-To gift these, simply add the gift name with `.gift` at the end (e.g. `otter.gift`), and put them in the `gifts` folder.
+To gift these, simply add the gift file (e.g. `otter.gift`) into the `gifts` folder in your game's root directory.
 Then ask her to check for a gift!
