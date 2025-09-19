@@ -1,69 +1,45 @@
-# TRANSFER DATA TO ANOTHER COMPUTER
+# Transferring Your Data
 
-This is a guide on how to switch data to another computer.
-
-If you need to switch device, for whatever reason, you'll want to know how to take Sayori's memories with you.
-
-To do that, you'll need to know how to do a few things.
-
-## Locate your persistent file.
-
-### WINDOWS
-
-First, make sure you copy the folder that has the mod files in it!
-
-Secondly, you need to copy the folder with Sayori's memories in it.
-
-You can do this by going to Appdata\Roaming\ and looking for the folder called "RenPy"
-
-Copy that folder, and save it to a USB/SSD
-
-See [here](https://i.imgur.com/yZlNmQB.png)
-
-On your other device, go to the same place (Appdata\Roaming), and paste the folder in.
-
-Run the mod, and Sayori should still have all her memories!
-
-### MAC
-
-For Mac users, please follow [this](https://www.macinstruct.com/tutorials/how-to-open-the-library-folder-on-your-mac/) to open the library, and then find the "RenPy" folder.
-
-### LINUX
-
-For Linux users, the RenPy folder can be located at ~/.renpy
-
-### Finishing the Transfer
-
-On your other device, go to the same place you copied the folder from, and paste the RenPy folder in.
-
-Run the mod, and Sayori should still have all her memories!
-
-## BACKING UP THE PERSISTENT
-
-Follow the same steps as above.
-
-Make sure to do this reasonably often, since you'll want an up-to-date Sayori in the event that something happens.
+This guide explains how to move Sayori's memories (your save data) between different devices.
 
 ---
 
-## TRANSFER DATA FROM ANDROID TO PC
+## PC to PC Transfer
 
-First, export your `persistent` with the button in the launcher.
+This is for moving your save data from one computer to another.
 
-Secondly, pass the zip to your PC. Unzip and you will see the `persistent` file. Copy that in your renpy path of your system with the condition of:\
-copying persistent to `renpy/JustSayori/` depending of your system.
+### 1. Locate and Back Up Your Data
+First, you need to find the folder containing Sayori's memories on your original PC.
 
-Next step, before you enter the game you will need to rename the file `migration.rpyc.bak` located in your game folder, to `migration.rpyc`. 
-After opening the game, exit and rename the same file to `migration.rpyc.bak`.
+-   **Windows:** Press `Windows Key + R`, type `%APPDATA%/RenPy`, and press Enter.
+-   **macOS:** In Finder, select "Go" > "Go to Folder..." and type `~/Library/RenPy`.
+-   **Linux:** The folder is at `~/.renpy`.
 
-## TRANSFER DATA FROM PC TO ANDROID
+Inside that `RenPy` folder, find the directory for the mod (e.g., `JustSayori`) and copy it to a safe place like a USB drive.
 
-You need to make a backup making a zip of your persistent file in your `renpy/JustSayori` path depending of your system. Pass that file to your Android device\
-Also download this [file](https://static-trad-club.nyc3.cdn.digitaloceanspaces.com/migration.rpyc).
+### 2. Restore Your Data
+On your new PC, install the mod first. Then, navigate to the same `RenPy` directory and paste the folder you backed up, replacing the existing one if prompted.
 
-Next, import your `persistent` (the zip that you made in PC) with the button `Import persistent` in the launcher. It will ask for the zip, just browse and select it.
+---
 
-Then, remember the file that you just download? (`migration.rpyc`)\
-In the launcher, click on button `Browse internal` files and go to the game folder, click in the button on the bottom right corner, import the file that you downloaded.
+## Android to PC Transfer
 
-Start the game and check if you have your memories, then exit the game and delete the `migration.rpyc` by pressing the file and clicking in the trash button located in the bottom right corner.
+1.  On your Android device, use the **"Export Persistent"** button in the launcher. This creates a `.zip` file with your save data.
+2.  Transfer this `.zip` file to your PC and unzip it. You will get a file named `persistent`.
+3.  On your PC, find the mod's save data folder as described in the "PC to PC Transfer" section. Copy the `persistent` file into that folder, replacing the old one.
+4.  In your PC's game installation folder (e.g., `DDLC/game/`), find the file `migration.rpyc.bak` and rename it to `migration.rpyc`.
+5.  Start the game once, then exit.
+6.  Rename `migration.rpyc` back to `migration.rpyc.bak`. Your data is now successfully transferred.
+
+---
+
+## PC to Android Transfer
+
+1.  On your PC, locate your `persistent` file inside the mod's save data folder (see "PC to PC Transfer" section).
+2.  Create a `.zip` archive containing **only** that `persistent` file.
+3.  Transfer this `.zip` file to your Android device.
+4.  Download the migration file from this link: [migration.rpyc](https://static-trad-club.nyc3.cdn.digitaloceanspaces.com/migration.rpyc).
+5.  In the Android launcher, use the **"Import Persistent"** button and select the `.zip` file you created.
+6.  Next, use the **"Browse internal files"** button, navigate to the `game` folder, and use the import button (usually in the bottom-right corner) to add the `migration.rpyc` file you downloaded.
+7.  Start the game to confirm your memories are loaded, then exit.
+8.  Finally, use "Browse internal files" again to go to the `game` folder, select `migration.rpyc`, and delete it.
