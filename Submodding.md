@@ -9,14 +9,14 @@ Players of MAS will find this system easy to understand, since I've made it as s
 
 The `submod` system is basically a way to let the game know you're adding extra content.
 
-It **must** be done in an `init -990 python in fae_extras` block.
+It **must** be done in an `init -991 python in fae_extras` block.
 
 If run at another runlevel, dependancies will not be checked.
 
 An example of the beginning of a submod would be the following
 
 ```renpy
-init -990 python in fae_extras:
+init -991 python in fae_extras:
     Extras(
         creator="Forever And Ever Team",
         name="Submod example",
