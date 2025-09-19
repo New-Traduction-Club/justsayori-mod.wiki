@@ -18,3 +18,8 @@ Finally, inside the folder called "game", select the file called "scripts.rpa" a
 
 To run the mod, simply run JustSayori.exe.
 DO NOT run DDLC.exe, as this will not work.
+
+
+## Installing the mod in Android
+
+Download the latest port [here](https://link.traduction-club.live/7I8jSN), and install it.
