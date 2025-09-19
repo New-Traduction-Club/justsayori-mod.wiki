@@ -8,36 +8,28 @@ Indents are **4** spaces. No more, no less.
 
 ## LABELS
 
-Label names should be all lowercase, and have underscores between words.
+Label names should be all lowercase, with words separated by underscores.
 
-E.G. `s_topic_example`
+E.G. `s_topics_example`
 
-Specific prefixes are reserved for certain things.
+Specific prefixes are reserved for certain things and help organize the code:
 
-- `greeting` - used for regular greetings
-- `event` - used for special events
-- `ch30` - used for key chapter 30 labels
-- `s_topic` - used for nearly every sayori topic
-- `fae_poem` - used for poemgame system
-- `s_farewell` - used for farewells
+- `s_topics_`: Used for general random topics.
+- `s_answer_`: Used for player-initiated questions about specific subjects.
+- `compliment_`: Used for compliments.
+- `greeting_`: Used for regular greetings.
+- `event_`: Used for special events.
+- `s_farewell_`: Used for farewells.
 
-There *are* more, so be careful of the labels you use.
+There *are* more, so be careful to check existing files if you are unsure.
 
 ## PERSISTENT
 
-Persistent data is a way to store information to the disk. Persistent data does not get removed when the game exits.
-
-You should **only** need this when you need to save data from multiple visits.
+Persistent data is a way to store information that saves even when the game closes. You should only use this if you need to remember a variable's value across different play sessions (for example, tracking if a topic has been seen before).
 
 ## VARIABLES
 
-Please please please make these descriptive.
-
-They don't need to be super-long. Just make sure it's easy to figure out what it is.
-
-Abbreviations/acronyms are perfectly fine.
-
-Use lowercase_underscores when naming them.
+Variable names should be descriptive and use `lowercase_with_underscores`. Abbreviations are fine if they are clear.
 
 ## COMMENTS
 
@@ -47,18 +39,14 @@ Despite python being readable by definition, comments help us understand why we 
 
 ## ASSETS
 
-Any custom files must go in the `mod_assets\` folder.
-
-If you have a lot of assets, put them into a single subfolder.
+Any custom files (images, music, etc.) must go in the `game/mod_assets/` folder. If you have multiple assets, please group them in a descriptive subfolder.
 
 
 # DIALOGUE
 
-When making dialogue, you must use a dialogue block.
+To add new dialogue, you must register it using a `chatReg` block inside an `init python` block.
 
-This is how to tell the game you've got dialogue you want to add.
-
-An example of a dialogue block is below.
+Below is an example of a dialogue block:
 
 ```renpy
 
@@ -67,7 +55,7 @@ init 5 python:
     chatReg(
         Chat(
             persistent._chat_db,
-            label="s_topic_example",
+            label="s_topics_example",
             unlocked=True,
             prompt="Example topic",
             random=True,
@@ -89,8 +77,8 @@ label s_topics_example:
 
 ## DIALOGUE TIPS
 
-- The label and the actual topic label match
-- The labels are prefixed with `s_topics_`. All topics should be prefixed like that.
-- Categories use *lowercase* letters, **EXCEPT FOR THE FIRST LETTER, WHICH IS CAPITAL**
-- Categories are a list, so you can make your topic show up in multiple categories.
-- The topic has `random=True`. This means that the topic will be shown in random chat. If you want the *player* to bring it up, put `random=False`.
+- The `label` in `Chat()` must exactly match the `label` name in your script (e.g., `label="s_topics_example"` matches `label s_topics_example:`).
+- Categories use a capital letter for the first word only (e.g., `["My category", "Another one"]`).
+- Categories are a list, so you can make your topic appear in multiple menus.
+- Set `random=True` if you want the topic to appear randomly during conversation.
+- Set `random=False` if you want the player to have to select it from the "Talk" menu.
