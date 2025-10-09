@@ -18,7 +18,7 @@ To add a new minigame, you need to create a submod that does the following:
 
 Here's an example of how to register a minigame:
 
-```python
+```renpy
 init python:
     from store import register_minigame
 
