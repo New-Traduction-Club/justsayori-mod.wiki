@@ -18,7 +18,7 @@ To add a new gift, you need to create a submod that does the following:
 
 Here's an example of how to register a gift:
 
-```python
+```renpy
 init python:
     store.js_gift_manager.register_gift(
         filename="my_awesome_gift.gift",
