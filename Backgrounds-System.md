@@ -22,7 +22,7 @@ To add a new background, you need to create a submod that does the following:
 
 Here's an example of how to register a background:
 
-```python
+```renpy
 init 5 python:
     import store.fae_rooms as fr
     fr.register_room("my_new_room", "my_new_room")
