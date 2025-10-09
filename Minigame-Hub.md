@@ -42,4 +42,4 @@ init python:
 *   `prep` (callable, optional): A function to be executed before launching the minigame.
 *   `pid` (str, optional): A unique persistent ID for the minigame. If not provided, the label is used as the ID.
 
-By following these steps, you can easily add new minigames to the game and expand the content available to players.
+Happy Bun!
