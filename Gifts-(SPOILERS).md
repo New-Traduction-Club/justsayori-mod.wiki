@@ -10,3 +10,7 @@ The available gifts are:
 
 To gift these, simply add the gift file (e.g. `otter.gift`) into the `gifts` folder in your game's root directory.
 Then ask her to check for a gift!
+
+## How to add custom gifts
+
+For more information, see **[Gifting System](./Gifting-System)**.

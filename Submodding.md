@@ -32,3 +32,11 @@ The above code will import a submod with this information:
 - Description: `An example submod.`
 
 When creating dialogue submods, please try and adhere to the [Coding Style](https://github.com/Just3090/justsayori-mod/wiki/Coding-Style)
+
+## Submodding Guides
+
+Here are some guides to help you create your own submods:
+
+*   **[Gifting System](./Gifting-System)**: Learn how to add new gifts for Sayori.
+*   **[Minigame Hub](./Minigame-Hub)**: Learn how to add new minigames to the hub.
+*   **[Background System](./Background-System)**: Learn how to add new backgrounds to the game.
