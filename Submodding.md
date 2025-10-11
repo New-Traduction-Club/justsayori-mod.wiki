@@ -40,3 +40,4 @@ Here are some guides to help you create your own submods:
 *   **[Gifting System](./Gifting-System)**: Learn how to add new gifts for Sayori.
 *   **[Minigame Hub](./Minigame-Hub)**: Learn how to add new minigames to the hub.
 *   **[Backgrounds System](./Backgrounds-System)**: Learn how to add new backgrounds to the game.
+*   **[Outfits & Wearables](./Outfits)**: Learn how to add new outfits and clothing for Sayori.
