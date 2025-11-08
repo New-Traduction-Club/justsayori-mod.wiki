@@ -27,9 +27,7 @@ On your new PC, install the mod first. Then, navigate to the same `RenPy` direct
 1.  On your Android device, use the **"Export Persistent"** button in the launcher. This creates a `.zip` file with your save data.
 2.  Transfer this `.zip` file to your PC and unzip it. You will get a file named `persistent`.
 3.  On your PC, find the mod's save data folder as described in the "PC to PC Transfer" section. Copy the `persistent` file into that folder, replacing the old one.
-4.  In your PC's game installation folder (e.g., `DDLC/game/`), find the file `migration.rpyc.bak` and rename it to `migration.rpyc`.
-5.  Start the game once, then exit.
-6.  Rename `migration.rpyc` back to `migration.rpyc.bak`. Your data is now successfully transferred.
+4.  Start the game.
 
 ---
 
@@ -38,8 +36,5 @@ On your new PC, install the mod first. Then, navigate to the same `RenPy` direct
 1.  On your PC, locate your `persistent` file inside the mod's save data folder (see "PC to PC Transfer" section).
 2.  Create a `.zip` archive containing **only** that `persistent` file.
 3.  Transfer this `.zip` file to your Android device.
-4.  Download the migration file from this link: [migration.rpyc](https://static-trad-club.nyc3.cdn.digitaloceanspaces.com/migration.rpyc).
-5.  In the Android launcher, use the **"Import Persistent"** button and select the `.zip` file you created.
-6.  Next, use the **"Browse internal files"** button, navigate to the `game` folder, and use the import button (usually in the bottom-right corner) to add the `migration.rpyc` file you downloaded.
-7.  Start the game to confirm your memories are loaded, then exit.
-8.  Finally, use "Browse internal files" again to go to the `game` folder, select `migration.rpyc`, and delete it.
+4.  In the Android launcher, use the **"Import Persistent"** button and select the `.zip` file you created.
+5.  Start the game to confirm your memories are loaded.
