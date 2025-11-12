@@ -1,6 +1,6 @@
 # Gifting System
 
-The gifting system allows you to give gifts to Bun!
+The gifting system allows you to give gifts to Sayori!
 
 ## How it Works
 
