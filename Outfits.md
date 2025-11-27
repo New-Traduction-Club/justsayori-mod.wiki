@@ -196,6 +196,8 @@ init 5 python:
     )
 ```
 
+> **A Note on Function Names:** You may notice that functions like `_m1_new_outfits__register_wearable` have unusual names with underscores. While in Python this convention usually implies a "private" function not meant for external use, these are the correct and stable functions provided for submodding. You can and should use them to register your custom content.
+
 ### Conditional Unlocking
 
 The main advantage of the `.rpy` method is conditional logic. You can make a wearable unlock only when certain conditions are met by passing a function or `lambda` to the `unlocked` parameter.
