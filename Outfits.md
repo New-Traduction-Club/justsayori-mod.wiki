@@ -1,6 +1,8 @@
 # Custom Outfits & Wearables
 
-This guide explains how to add custom outfits, wearables, and reactions. Remember that Sayori needs to bring up the outfit system as a topic before you can use it.
+This guide explains how to add custom outfits, wearables, and reactions for Sayori.
+
+**A Note on Prefixes:** To prevent conflicts between different submods, it is highly recommended to prefix your `reference_name`s with a unique identifier, like your author name (e.g., `myauthor_cool_shirt`). The prefix `fae_` is used by the base mod and should not be used. The `js_` prefix is reserved for new official content.
 
 There are two methods for adding new clothing and outfits:
 -   **Simple Method (`.json` files):** It's quick, safe, and requires no programming knowledge.
@@ -28,7 +30,7 @@ A "wearable" is any single item of clothing Sayori can wear in one of her 'slots
 
 Any piece of custom clothing has two portions:
 - **Wearable definition**: A single `.json` file that describes the clothing so it can be registered and loaded in the game.
-- **Wearable assets**: The `.png` files containing the graphics for the item. An item must have assets for every pose Sayori has.
+- **Wearable assets**: The `.png` files containing the graphics for the item.
 
 #### Wearable Definition File
 
@@ -36,7 +38,7 @@ The definition file is a `.json` file that describes a piece of clothing. It **m
 
 The file **must** include:
 
-- `reference_name`: A unique internal name for the clothing (e.g., `myname_cool_shirt`). This **cannot** use the `fae_` prefix and must not be changed after release.
+- `reference_name`: A unique internal name for the clothing (e.g., `myauthor_cool_shirt`). This **cannot** use the `fae_` or `js_` prefixes and must not be changed after release.
 - `display_name`: The name for the clothing that appears in-game.
 - `unlocked`: Whether this clothing is unlocked by default. This should almost always be `true`.
 - `category`: Defines what slot the clothing uses. It **must** be one of the following:
@@ -46,18 +48,20 @@ The file **must** include:
     - `clothes`
     - `headgear`
     - `necklace`
+- `author` (Optional): Your name, or the name of the artist.
 
-**The `.json` filename must be the same as its `reference_name`**. For example, a wearable with `reference_name: "nathan_test_headphones"` must be in a file named `nathan_test_headphones.json`.
+**The `.json` filename must be the same as its `reference_name`**. For example, a wearable with `reference_name: "myauthor_headphones"` must be in a file named `myauthor_headphones.json`.
 
 ##### Example Wearable Definition
 
-`game/mod_assets/sayori/sitting/jsons/nathan_test_headphones.json`:
+`game/mod_assets/sayori/sitting/jsons/myauthor_headphones.json`:
 ```json
 {
-    "reference_name": "nathan_test_headphones",
-    "display_name": "Nathan's Test Headphones",
+    "reference_name": "myauthor_headphones",
+    "display_name": "Cool Headphones",
     "unlocked": true,
-    "category": "accessory"
+    "category": "accessory",
+    "author": "MyAuthor"
 }
 ```
 
@@ -72,12 +76,15 @@ The `[folder]` and `[asset_name].png` change based on the category:
 - **For `clothes`:**
   - `body/[reference_name]/1.png`
   - `arms/[reference_name]/back-arm.png`
+  - `arms/[reference_name]/folded.png`
+  - `arms/[reference_name]/left-index-point.png`
+  - `arms/[reference_name]/...` (and so on for each arm pose you want to support)
 
 - **For `hairstyle`:**
   - `hair/[reference_name]/a.png`
 
 - **For `eyewear`, `accessory`, `headgear`, `necklace`:**
-  - `[category]/[reference_name]/sitting.png` (e.g., `accessory/nathan_test_headphones/sitting.png`)
+  - `[category]/[reference_name]/sitting.png` (e.g., `accessory/myauthor_headphones/sitting.png`)
 
 ### 2. Creating New Custom Outfits
 
@@ -104,15 +111,15 @@ The following are **optional**:
 
 ##### Example Outfit Definition
 
-`game/mod_assets/sayori/sitting/jsons/nathan_test_outfit.json`:
+`game/mod_assets/sayori/sitting/jsons/myauthor_test_outfit.json`:
 ```json
 {
-    "reference_name": "nathan_test_outfit",
-    "display_name": "Nathan's Example Outfit",
+    "reference_name": "myauthor_test_outfit",
+    "display_name": "MyAuthor's Example Outfit",
     "unlocked": true,
     "clothes": "fae_hoodie",
     "hairstyle": "fae_bow",
-    "accessory": "nathan_test_headphones"
+    "accessory": "myauthor_headphones"
 }
 ```
 
@@ -124,10 +131,9 @@ This method provides full control over your wearables and outfits, allowing for 
 
 ### 1. Creating Image Files
 
-First, create the image assets for your wearable and place them in the correct folder structure as described in the `.json` method. For a t-shirt named `cool_shirt`, the paths would be:
-- `game/mod_assets/sayori/sitting/body/cool_shirt/1.png`
-- `game/mod_assets/sayori/sitting/arms/cool_shirt/a.png`
-- `game/mod_assets/sayori/sitting/backarms/cool_shirt/a.png`
+First, create the image assets for your wearable and place them in the correct folder structure as described in the `.json` method. For a t-shirt named `myauthor_cool_shirt`, the paths would be:
+- `game/mod_assets/sayori/sitting/body/myauthor_cool_shirt/1.png`
+- `game/mod_assets/sayori/sitting/arms/myauthor_cool_shirt/folded.png`
 - ...and so on for all arm poses.
 
 ### 2. Registering Wearables and Outfits
@@ -138,10 +144,10 @@ The process involves two main steps:
 1.  **Register Wearables:** Define each individual piece of clothing (`FAEClothes`, `FAEHairstyle`, etc.).
 2.  **Register Outfits:** Combine the registered wearables into a complete `FAEOutfit`.
 
-Here is a complete example for `game/submods/myname_cool_outfit.rpy`:
+Here is a complete example for `game/submods/myauthor_cool_outfit.rpy`:
 
 ```python
-# game/submods/myname_cool_outfit.rpy
+# game/submods/myauthor_cool_outfit.rpy
 
 init 5 python:
     # Import the outfits module to access its classes and functions
@@ -153,22 +159,22 @@ init 5 python:
     # Example: Register a new T-shirt
     fae_outfits._m1_new_outfits__register_wearable(
         fae_outfits.FAEClothes(
-            reference_name="cool_shirt",         # Unique code name (no spaces/special chars)
-            display_name="Cool T-Shirt",         # Name shown to the player
-            unlocked=True,                       # Unlocked from the start
-            is_fae_wearable=False,               # Always False for submod content
-            author="YourName"                    # Your author name
+            reference_name="myauthor_cool_shirt", # Unique code name
+            display_name="Cool T-Shirt",          # Name shown to the player
+            unlocked=True,                        # Unlocked from the start
+            is_fae_wearable=False,                # Always False for submod content
+            author="MyAuthor"                     # Your author name
         )
     )
 
     # Example: Register a new hairstyle
     fae_outfits._m1_new_outfits__register_wearable(
         fae_outfits.FAEHairstyle(
-            reference_name="spiky_hair",
+            reference_name="myauthor_spiky_hair",
             display_name="Spiky Hair",
             unlocked=True,
             is_fae_wearable=False,
-            author="YourName"
+            author="MyAuthor"
         )
     )
 
@@ -177,14 +183,14 @@ init 5 python:
 
     fae_outfits._m1_new_outfits__register_outfit(
         fae_outfits.FAEOutfit(
-            reference_name="rocker_style",       # Unique code name for the outfit
-            display_name="Rocker Style",         # Name shown to the player
-            unlocked=True,                       # Is the outfit unlocked?
-            is_fae_outfit=False,                 # Always False for submod content
+            reference_name="myauthor_rocker_style", # Unique code name for the outfit
+            display_name="Rocker Style",          # Name shown to the player
+            unlocked=True,                        # Is the outfit unlocked?
+            is_fae_outfit=False,                  # Always False for submod content
 
             # Use get_wearable() to retrieve the pieces registered above
-            clothes=fae_outfits.get_wearable("cool_shirt"),
-            hairstyle=fae_outfits.get_wearable("spiky_hair"),
+            clothes=fae_outfits.get_wearable("myauthor_cool_shirt"),
+            hairstyle=fae_outfits.get_wearable("myauthor_spiky_hair"),
 
             # For optional pieces, you can use existing ones or your own.
             # To leave a slot empty, omit the parameter or use get_wearable("fae_none").
@@ -196,7 +202,7 @@ init 5 python:
     )
 ```
 
-> **A Note on Function Names:** You may notice that functions like `_m1_new_outfits__register_wearable` have unusual names with underscores. While in Python this convention usually implies a "private" function not meant for external use, these are the correct and stable functions provided for submodding. You can and should use them to register your custom content.
+The `is_fae_wearable` and `is_fae_outfit` flags should always be set to `False` for submod content. This tells the game that the content is from a submod.
 
 ### Conditional Unlocking
 
@@ -211,12 +217,12 @@ init 5 python:
 
     fae_outfits._m1_new_outfits__register_wearable(
         fae_outfits.FAEClothes(
-            reference_name="awesome_outfit",
+            reference_name="myauthor_awesome_outfit",
             display_name="Awesome Outfit",
             # This function is checked in real-time
             unlocked=lambda: Affection.getAffection() >= 500,
             is_fae_wearable=False,
-            author="YourName"
+            author="MyAuthor"
         )
     )
 ```
@@ -231,12 +237,12 @@ When the player applies a clothing change, the game looks for a Ren'Py `label` w
 
 To add a reaction, simply create a label with the correct name in your submod's `.rpy` file.
 
-**Example:** Adding a reaction for the "cool_shirt" wearable created earlier.
+**Example:** Adding a reaction for the "myauthor_cool_shirt" wearable created earlier.
 
 ```renpy
-# game/submods/myname_cool_outfit.rpy
+# game/submods/myauthor_cool_outfit.rpy
 
-label reaction_clothes_cool_shirt:
+label reaction_clothes_myauthor_cool_shirt:
     s "Oh, this T-shirt is so cool! I feel like a rock star."
     s "Thanks for picking it out for me, [player]!"
     return
