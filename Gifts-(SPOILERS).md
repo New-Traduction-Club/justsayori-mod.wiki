@@ -13,4 +13,4 @@ Then ask her to check for a gift!
 
 ## How to add custom gifts
 
-For more information, see **[Gifting System](./Gifting-System)**.
+For more information, see **[Gifting System](./Gifting-System.md)**.
