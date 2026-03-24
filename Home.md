@@ -4,6 +4,10 @@ This wiki is your primary source for information about the **Just Sayori** mod. 
 
 If you are experiencing issues with the mod, please check our [issues page](https://github.com/New-Traduction-Club/justsayori-mod/issues) before opening a new one.
 
+# IMPORTANT
+
+The latest version of the wiki can now be found at: [https://docs.traduction-club.live/js/home/](https://docs.traduction-club.live/js/home/)
+
 ---
 
 ## For Players
